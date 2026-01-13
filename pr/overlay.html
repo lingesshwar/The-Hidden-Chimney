@@ -1,0 +1,66 @@
+<div id="hidden-chimney-overlay" class="hidden-chimney-container">
+  <div class="hidden-chimney-toggle" id="hidden-chimney-toggle" title="Toggle overlay">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+      <path d="M2 17l10 5 10-5"></path>
+      <path d="M2 12l10 5 10-5"></path>
+    </svg>
+  </div>
+  
+  <div class="hidden-chimney-panel" id="hidden-chimney-panel">
+    <div class="hidden-chimney-header">
+      <span class="hidden-chimney-title">🌍 The Hidden Chimney</span>
+    </div>
+    
+    <div class="hidden-chimney-content">
+      <div class="hidden-chimney-quality">
+        <span class="hidden-chimney-icon">⚡</span>
+        <span class="hidden-chimney-label">Streaming at</span>
+        <span class="hidden-chimney-value" id="hidden-chimney-quality">--</span>
+      </div>
+      
+      <div class="hidden-chimney-emission">
+        <span class="hidden-chimney-icon">🌍</span>
+        <span class="hidden-chimney-label">Estimated Carbon:</span>
+        <span class="hidden-chimney-value" id="hidden-chimney-emission">-- g CO₂/min</span>
+      </div>
+      
+      <button class="hidden-chimney-button" id="hidden-chimney-analyze-btn">
+        Analyze Emission
+      </button>
+    </div>
+    
+    <div class="hidden-chimney-analysis" id="hidden-chimney-analysis" style="display: none;">
+      <div class="hidden-chimney-analysis-header">Analysis</div>
+      
+      <div class="hidden-chimney-analysis-item">
+        <span class="hidden-chimney-analysis-label">Current Quality:</span>
+        <span class="hidden-chimney-analysis-value" id="analysis-current-quality">--</span>
+      </div>
+      
+      <div class="hidden-chimney-analysis-item">
+        <span class="hidden-chimney-analysis-label">Current Emission:</span>
+        <span class="hidden-chimney-analysis-value" id="analysis-current-emission">-- g CO₂/min</span>
+      </div>
+      
+      <div class="hidden-chimney-analysis-divider"></div>
+      
+      <div class="hidden-chimney-analysis-item optimized">
+        <span class="hidden-chimney-icon">♻️</span>
+        <span class="hidden-chimney-analysis-label">After AI Optimization:</span>
+        <span class="hidden-chimney-analysis-value" id="analysis-optimized-emission">-- g CO₂/min</span>
+      </div>
+      
+      <div class="hidden-chimney-analysis-item">
+        <span class="hidden-chimney-analysis-label">Suggested Quality:</span>
+        <span class="hidden-chimney-analysis-value" id="analysis-suggested-quality">--</span>
+      </div>
+      
+      <div class="hidden-chimney-analysis-item">
+        <span class="hidden-chimney-analysis-label">Reduction:</span>
+        <span class="hidden-chimney-analysis-value reduction" id="analysis-reduction">--%</span>
+      </div>
+    </div>
+  </div>
+</div>
+

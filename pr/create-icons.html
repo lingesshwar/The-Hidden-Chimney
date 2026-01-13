@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator - The Hidden Chimney</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #22c55e;
+        }
+        .icon-preview {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            background: white;
+        }
+        button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #16a34a;
+        }
+        .instructions {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 The Hidden Chimney - Icon Generator</h1>
+        
+        <div class="instructions">
+            <p><strong>Instructions:</strong></p>
+            <ol>
+                <li>Click "Generate Icons" to create the icon files</li>
+                <li>Right-click each canvas and select "Save image as..."</li>
+                <li>Save as PNG files: icon16.png, icon48.png, icon128.png</li>
+                <li>Place them in the <code>icons/</code> directory</li>
+            </ol>
+        </div>
+
+        <div class="icon-preview">
+            <div>
+                <h3>16x16</h3>
+                <canvas id="icon16" width="16" height="16"></canvas>
+            </div>
+            <div>
+                <h3>48x48</h3>
+                <canvas id="icon48" width="48" height="48"></canvas>
+            </div>
+            <div>
+                <h3>128x128</h3>
+                <canvas id="icon128" width="128" height="128"></canvas>
+            </div>
+        </div>
+
+        <button onclick="generateIcons()">Generate Icons</button>
+        <button onclick="downloadAll()">Download All Icons</button>
+
+        <script>
+            function drawIcon(canvas, size) {
+                const ctx = canvas.getContext('2d');
+                const scale = size / 128;
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, size, size);
+                
+                // Background - green gradient
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#22c55e');
+                gradient.addColorStop(1, '#16a34a');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+                
+                // Draw simple chimney shape
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2 * scale;
+                
+                // Chimney base (rectangle)
+                const baseX = size * 0.3;
+                const baseY = size * 0.4;
+                const baseW = size * 0.4;
+                const baseH = size * 0.5;
+                ctx.fillRect(baseX, baseY, baseW, baseH);
+                
+                // Chimney top (smaller rectangle)
+                const topX = size * 0.35;
+                const topY = size * 0.2;
+                const topW = size * 0.3;
+                const topH = size * 0.25;
+                ctx.fillRect(topX, topY, topW, topH);
+                
+                // Smoke (small circles)
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                const smokeX = topX + topW / 2;
+                const smokeY = topY;
+                const smokeRadius = 3 * scale;
+                
+                // Three smoke puffs
+                for (let i = 0; i < 3; i++) {
+                    const offsetX = (Math.random() - 0.5) * 8 * scale;
+                    const offsetY = -i * 6 * scale - Math.random() * 3 * scale;
+                    ctx.beginPath();
+                    ctx.arc(smokeX + offsetX, smokeY + offsetY, smokeRadius * (1 - i * 0.2), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function generateIcons() {
+                drawIcon(document.getElementById('icon16'), 16);
+                drawIcon(document.getElementById('icon48'), 48);
+                drawIcon(document.getElementById('icon128'), 128);
+            }
+
+            function downloadCanvas(canvas, filename) {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            function downloadAll() {
+                generateIcons();
+                setTimeout(() => {
+                    downloadCanvas(document.getElementById('icon16'), 'icon16.png');
+                    setTimeout(() => {
+                        downloadCanvas(document.getElementById('icon48'), 'icon48.png');
+                        setTimeout(() => {
+                            downloadCanvas(document.getElementById('icon128'), 'icon128.png');
+                        }, 200);
+                    }, 200);
+                }, 200);
+            }
+
+            // Generate on load
+            window.onload = generateIcons;
+        </script>
+    </div>
+</body>
+</html>
+
